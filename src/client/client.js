@@ -14,25 +14,16 @@ import Msg, {
   ACTION_MAX_PLAYERS
 } from "../msg.mjs";
 import { loossingSound } from "./audioLoader.js";
+import { serverUrl } from "./serverUrl.js";
 
 const gameMode = localStorage.getItem('gameMode') || 'solo';
 const isOnline  = gameMode === 'online';
-
-const protocol     = window.location.protocol === "https:" ? "wss:" : "ws:";
-const defaultWsUrl = `${protocol}//${window.location.host}`;
-
-function normalizeWsUrl(url) {
-  if (!url)                      return defaultWsUrl;
-  if (url.startsWith("https://")) return `wss://${url.slice("https://".length)}`;
-  if (url.startsWith("http://"))  return `ws://${url.slice("http://".length)}`;
-  return url;
-}
 
 // ── WebSocket — only open in online mode ─────────────────────────────────────
 let ws = null;
 
 if (isOnline) {
-  ws = new WebSocket(normalizeWsUrl(process.env.SERVER_URL));
+  ws = new WebSocket(serverUrl);
 
   ws.onopen = function () {
     console.log("Connection established");

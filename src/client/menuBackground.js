@@ -3,6 +3,7 @@ import { menuCamera, moveCameraAroundMenu } from "./camera.js";
 import { maze, rebuildMaze, generateMazeData, createArray } from "./maze.js";
 import { ground } from "./ground.js";
 import { renderer } from "./renderer.js";
+import "./serverStatus.js";
 
 const scene = new THREE.Scene();
 scene.add(maze, ground);

@@ -27,10 +27,11 @@
         <button id="btn-solo" onclick="playSolo()">Play Solo</button>
 
         <div class="menu-divider">Online</div>
-        <button id="btn-create-room" onclick="createRoom()">Create Room</button>
+        <span id="server-status" role="status">Checking server…</span>
+        <button id="btn-create-room" disabled onclick="createRoom()">Create Room</button>
         <div id="join-row">
-            <input id="join-code-input" placeholder="Room code" maxlength="6" oninput="clearJoinError()" onkeydown="if(event.key==='Enter') joinRoom()">
-            <button id="btn-join-room" onclick="joinRoom()">Join</button>
+            <input id="join-code-input" disabled placeholder="Room code" maxlength="6" oninput="clearJoinError()" onkeydown="if(event.key==='Enter') joinRoom()">
+            <button id="btn-join-room" disabled onclick="joinRoom()">Join</button>
         </div>
         <span id="join-error"></span>
     </div>
